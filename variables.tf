@@ -32,6 +32,9 @@ Optional:
             - concurrent_executions (required)
             - launch_path (required)
             - parameters (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -68,6 +71,10 @@ EOT
         launch_path           = string
         parameters            = optional(string)
       })))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   validation {
